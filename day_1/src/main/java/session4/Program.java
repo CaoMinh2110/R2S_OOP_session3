@@ -36,7 +36,6 @@ public class Program {
         float price = InputHelper.inputFLoat("Enter product price: ");
 
         while (product == null) {
-
             switch (getMenuChoice(PRODUCT_TYPE_MENU)) {
                 case "1" -> {
                     String brand = InputHelper.inputString("\nEnter product brand: ");
@@ -46,7 +45,7 @@ public class Program {
                     int size = InputHelper.inputInt("\nEnter product size: ");
                     product = new Clothing(id, name, price, size);
                 }
-                default -> throw new IllegalStateException("Unexpected value! Try again");
+                default -> throw new IllegalStateException("\nUnexpected value! Try again");
             }
         }
 
@@ -76,6 +75,7 @@ public class Program {
 
     public static void main(String[] args) {
         Program p = new Program();
+
         while (true) {
             switch (p.getMenuChoice(SYSTEM_MENU)) {
                 case "1" -> p.addProduct();
